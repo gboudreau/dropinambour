@@ -33,7 +33,7 @@ class Sonarr {
     }
 
     public static function getAllShows() : array {
-        return static::sendGET('/series');
+        return static::sendGET('/series', timeout: 120);
     }
 
     public static function getQualityProfiles() : array {
@@ -181,10 +181,10 @@ class Sonarr {
         return Config::get('SONARR_API_URL');
     }
 
-    private static function sendGET($url) {
+    private static function sendGET($url, int $timeout = 30) {
         $api_key = Config::get('SONARR_API_KEY');
         Logger::debug("Sonarr::sendGET($url)");
-        $response = sendGET(static::getBaseURL() . $url, ["X-Api-Key: $api_key", "Accept: application/json"]);
+        $response = sendGET(static::getBaseURL() . $url, ["X-Api-Key: $api_key", "Accept: application/json"], timeout: $timeout);
         $response = json_decode($response);
         return $response;
     }
