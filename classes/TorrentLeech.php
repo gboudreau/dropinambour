@@ -32,7 +32,7 @@ class TorrentLeech {
                 }
             }
 
-            $torrent_list = json_decode($response)->torrentList;
+            $torrent_list = json_decode($response)->torrentList ?? [];
             $result = [];
             foreach ($torrent_list as $torrent) {
                 if (!empty($torrent->tvmazeID)) {
@@ -85,6 +85,14 @@ class TorrentLeech {
         }
         $result['shows'] = array_values($shows);
 
+        $used_fallback = empty($result['movies']) && empty($result['shows']);
+        if ($used_fallback) {
+            $yesterday = Config::getFromDB('TL_POPULAR_' . date('Ymd', strtotime('-1 day')));
+            $previous = json_decode($yesterday ?: 'null');
+            $result['movies'] = is_array($previous->movies ?? NULL) ? $previous->movies : [];
+            $result['shows'] = is_array($previous->shows ?? NULL) ? $previous->shows : [];
+        }
+
         // Pagination and uniqueness across pages
         $_SESSION['tmdb_suggested_movie_page'] = 0;
         $_SESSION['tmdb_suggested_movie_ids'] = getPropValuesFromArray($result['movies'], 'id');
@@ -97,6 +105,15 @@ class TorrentLeech {
 
         // Cache result for one day
         Config::setInDB($cache_key, json_encode($result));
+
+        if ($used_fallback) {
+            try {
+                Mailer::send(Config::get('NEW_REQUESTS_NOTIF_EMAIL'), 'TorrentLeech suggestions are empty',
+                    'TorrentLeech returned no movies or shows. Please update the TL_PASS value in the config file.');
+            } catch (\Throwable $ex) {
+                error_log('Failed to send TorrentLeech notification: ' . $ex->getMessage());
+            }
+        }
 
         return $result;
     }
