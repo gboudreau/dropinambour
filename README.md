@@ -13,7 +13,7 @@ There is also no approval process; when a user requests a movie or TV show, it i
 
 It-works-for-me™.
 
-If anyone is interested in developing this further, and use it on their own Plex server, I'd be happy to answer any questons (use the [Discussion](https://github.com/gboudreau/dropinambour/discussions) tab), and merge [Pull Requests](https://github.com/gboudreau/dropinambour/pulls).
+If anyone is interested in developing this further, and use it on their own Plex server, I'd be happy to answer any questions (use the [Discussion](https://github.com/gboudreau/dropinambour/discussions) tab), and merge [Pull Requests](https://github.com/gboudreau/dropinambour/pulls).
 
 ## Requirements
 
