@@ -15,7 +15,6 @@
     "ext-mbstring": "*",
     "ext-session": "*",
     "delight-im/cookie": "^3.4",
-    "sendgrid/sendgrid": "~6.2",
     "league/plates": "3.*",
     "symfony/http-foundation": "^v5.4.59",
     "getbrevo/brevo-php": "^2.0"
